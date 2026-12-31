@@ -6,7 +6,7 @@ Poag's Unraid Community Applications template repository. Each app has one XML f
 
 | App | What it does | Source |
 |---|---|---|
-| [AudioMuse-AI AIO](templates/audiomuse-aio.xml) | AudioMuse-AI sonic analysis with web app, workers and PostgreSQL 15 in one container. Beta -- build the image locally first. | [Poag/audiomuse-aio](https://github.com/Poag/audiomuse-aio) -- local image `audiomuse-aio:latest` |
+| [AudioMuse-AI AIO](templates/audiomuse-aio.xml) | AudioMuse-AI sonic analysis with web app, workers and PostgreSQL 15 in one container. Beta. | [Poag/audiomuse-aio](https://github.com/Poag/audiomuse-aio) -- `ghcr.io/poag/audiomuse-aio:latest` |
 | [buffarr](templates/buffar.xml) | Two media-automation tools in one container: **prefetch** grabs upcoming episodes of a show you're watching on Jellyfin/Emby/Plex/Tautulli before you catch up to them; **unmonitor** stops Sonarr/Radarr grabbing fake or low-quality pre-release files by holding monitoring until the real air/release date (plus a configurable delay). | [Poag/buffarr](https://github.com/Poag/buffarr) -- image `ghcr.io/poag/buffarr:main` |
 | [Decluttarr](templates/decluttarr.xml) | Cleans up stuck, failed, and orphaned downloads across Sonarr, Radarr, Lidarr, Readarr, and Whisparr. | [ManiMatter/decluttarr](https://github.com/ManiMatter/decluttarr) -- image `ghcr.io/manimatter/decluttarr:latest` |
 | [Fileflows-Forge](templates/fileflows-forge.xml) | Additional processing node for a FileFlows server, adding remote encode/transcode capacity; supports optional NVIDIA/CUDA GPU acceleration via `ENABLE_CUDA`. | [FileFlows](https://fileflows.com/) -- image `revenz/fileflows-forge` |

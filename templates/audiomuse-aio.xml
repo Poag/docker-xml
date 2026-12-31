@@ -2,14 +2,14 @@
 <Container version="2">
   <Name>audiomuse</Name>
   <Category>MediaServer:Music</Category>
-  <Repository>audiomuse-aio:latest</Repository>
-  <Registry/>
+  <Repository>ghcr.io/poag/audiomuse-aio:latest</Repository>
+  <Registry>https://github.com/Poag/audiomuse-aio/pkgs/container/audiomuse-aio</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
   <Beta>true</Beta>
   <Support>https://github.com/Poag/audiomuse-aio/issues</Support>
   <Project>https://github.com/NeptuneHub/AudioMuse-AI</Project>
-  <Overview>AudioMuse-AI sonic analysis with web app, workers and PostgreSQL 15 in one container; build the image first (see Poag/audiomuse-aio).</Overview>
+  <Overview>AudioMuse-AI sonic analysis with web app, workers and PostgreSQL 15 in one container.</Overview>
   <WebUI>http://[IP]:[PORT:8000]/</WebUI>
   <ExtraParams>--restart=unless-stopped --stop-timeout=120 --shm-size=256m</ExtraParams>
   <TemplateURL>https://raw.githubusercontent.com/Poag/docker-xml/refs/heads/main/templates/audiomuse-aio.xml</TemplateURL>
