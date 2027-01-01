@@ -23,5 +23,6 @@
   <Config Name="POSTGRES_PASSWORD" Target="POSTGRES_PASSWORD" Default="" Mode="" Description="Blank generates one on first boot, stored in /config/secrets." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
   <Config Name="POSTGRES_USER" Target="POSTGRES_USER" Default="audiomuse" Mode="" Description="Database user; do not change after first boot." Type="Variable" Display="advanced" Required="false" Mask="false">audiomuse</Config>
   <Config Name="POSTGRES_DB" Target="POSTGRES_DB" Default="audiomusedb" Mode="" Description="Database name; do not change after first boot." Type="Variable" Display="advanced" Required="false" Mask="false">audiomusedb</Config>
+  <Config Name="AIO_DEFAULT_WORKERS" Target="AIO_DEFAULT_WORKERS" Default="1" Mode="" Description="Albums analysed at once (1-16); memory use grows with it." Type="Variable" Display="always" Required="false" Mask="false">1</Config>
   <Config Name="TZ" Target="TZ" Default="UTC" Mode="" Description="Timezone, e.g. Europe/London." Type="Variable" Display="always" Required="false" Mask="false">Europe/London</Config>
 </Container>
