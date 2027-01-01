@@ -4,18 +4,41 @@
   <Category>MediaServer:Music</Category>
   <Repository>ghcr.io/poag/audiomuse-aio:latest</Repository>
   <Registry>https://github.com/Poag/audiomuse-aio/pkgs/container/audiomuse-aio</Registry>
+  <Branch>
+    <Tag>latest</Tag>
+    <TagDescription>CPU only</TagDescription>
+  </Branch>
+  <Branch>
+    <Tag>latest-nvidia</Tag>
+    <TagDescription>Nvidia GPU: needs the Nvidia Driver plugin, driver 580 or newer. About 16 GB on disk.</TagDescription>
+    <ExtraParams>--restart=unless-stopped --stop-timeout=120 --shm-size=256m --runtime=nvidia</ExtraParams>
+    <Config Name="WebUI" Target="8000" Default="8000" Mode="tcp" Description="Web UI port." Type="Port" Display="always" Required="true" Mask="false">8000</Config>
+    <Config Name="Config" Target="/config" Default="/mnt/docker/sys/DockerConf/audiomuse" Mode="rw" Description="Database, plugins and secrets." Type="Path" Display="always" Required="true" Mask="false">/mnt/docker/sys/DockerConf/audiomuse</Config>
+    <Config Name="Temp audio" Target="/app/temp_audio" Default="" Mode="rw" Description="Optional scratch space for downloaded audio; blank keeps it inside the container." Type="Path" Display="advanced" Required="false" Mask="false"></Config>
+    <Config Name="POSTGRES_PASSWORD" Target="POSTGRES_PASSWORD" Default="" Mode="" Description="Blank generates one on first boot, stored in /config/secrets." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+    <Config Name="POSTGRES_USER" Target="POSTGRES_USER" Default="audiomuse" Mode="" Description="Database user; do not change after first boot." Type="Variable" Display="advanced" Required="false" Mask="false">audiomuse</Config>
+    <Config Name="POSTGRES_DB" Target="POSTGRES_DB" Default="audiomusedb" Mode="" Description="Database name; do not change after first boot." Type="Variable" Display="advanced" Required="false" Mask="false">audiomusedb</Config>
+    <Config Name="AIO_DEFAULT_WORKERS" Target="AIO_DEFAULT_WORKERS" Default="2" Mode="" Description="Albums analysed at once (1-16); memory use grows with it." Type="Variable" Display="always" Required="false" Mask="false">2</Config>
+    <Config Name="TZ" Target="TZ" Default="Europe/London" Mode="" Description="Timezone, e.g. Europe/London." Type="Variable" Display="always" Required="false" Mask="false">Europe/London</Config>
+    <Config Name="NVIDIA_VISIBLE_DEVICES" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Mode="" Description="GPU UUID from the Nvidia Driver plugin, or all." Type="Variable" Display="always" Required="false" Mask="false">all</Config>
+    <Config Name="NVIDIA_DRIVER_CAPABILITIES" Target="NVIDIA_DRIVER_CAPABILITIES" Default="compute,utility" Mode="" Description="Driver features passed to the container." Type="Variable" Display="advanced" Required="false" Mask="false">compute,utility</Config>
+    <Config Name="USE_GPU_CLUSTERING" Target="USE_GPU_CLUSTERING" Default="true" Mode="" Description="Run clustering on the GPU." Type="Variable" Display="always" Required="false" Mask="false">true</Config>
+  </Branch>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
   <Beta>true</Beta>
   <Support>https://github.com/Poag/audiomuse-aio/issues</Support>
   <Project>https://github.com/NeptuneHub/AudioMuse-AI</Project>
-  <Overview>AudioMuse-AI sonic analysis with web app, workers and PostgreSQL 15 in one container.</Overview>
+  <Overview>AudioMuse-AI sonic analysis with web app, workers and PostgreSQL 15 in one container. Comes as a CPU image (latest) and an Nvidia GPU image (latest-nvidia).</Overview>
   <WebUI>http://[IP]:[PORT:8000]/</WebUI>
   <ExtraParams>--restart=unless-stopped --stop-timeout=120 --shm-size=256m</ExtraParams>
   <TemplateURL>https://raw.githubusercontent.com/Poag/docker-xml/refs/heads/main/templates/audiomuse-aio.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/NeptuneHub/AudioMuse-AI/main/screenshot/audiomuseai.png</Icon>
-  <Date>2026-12-31</Date>
-  <Changes>### 0.1
+  <Date>2027-01-01</Date>
+  <Changes>### 0.2
+- Nvidia GPU image as a selectable branch.
+- Parallel analysis workers (AIO_DEFAULT_WORKERS).
+### 0.1
 - Initial release.</Changes>
   <Config Name="WebUI" Target="8000" Default="8000" Mode="tcp" Description="Web UI port." Type="Port" Display="always" Required="true" Mask="false">8000</Config>
   <Config Name="Config" Target="/config" Default="/mnt/docker/sys/DockerConf/audiomuse" Mode="rw" Description="Database, plugins and secrets." Type="Path" Display="always" Required="true" Mask="false">/mnt/docker/sys/DockerConf/audiomuse</Config>
@@ -24,5 +47,5 @@
   <Config Name="POSTGRES_USER" Target="POSTGRES_USER" Default="audiomuse" Mode="" Description="Database user; do not change after first boot." Type="Variable" Display="advanced" Required="false" Mask="false">audiomuse</Config>
   <Config Name="POSTGRES_DB" Target="POSTGRES_DB" Default="audiomusedb" Mode="" Description="Database name; do not change after first boot." Type="Variable" Display="advanced" Required="false" Mask="false">audiomusedb</Config>
   <Config Name="AIO_DEFAULT_WORKERS" Target="AIO_DEFAULT_WORKERS" Default="1" Mode="" Description="Albums analysed at once (1-16); memory use grows with it." Type="Variable" Display="always" Required="false" Mask="false">1</Config>
-  <Config Name="TZ" Target="TZ" Default="UTC" Mode="" Description="Timezone, e.g. Europe/London." Type="Variable" Display="always" Required="false" Mask="false">Europe/London</Config>
+  <Config Name="TZ" Target="TZ" Default="Europe/London" Mode="" Description="Timezone, e.g. Europe/London." Type="Variable" Display="always" Required="false" Mask="false">Europe/London</Config>
 </Container>
